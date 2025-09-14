@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://bvfn0s2wt0hu5"]
+
+[ext_resource type="Texture2D" uid="uid://k4mmj5e63k6d" path="res://Data/Assets/blank_white_box.tres" id="1_0sbc1"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0sbc1"]
+friction = 0.0
+bounce = 1.02
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0sbc1"]
+radius = 4.0
+height = 82.0
+
+[node name="Paddle" type="AnimatableBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_0sbc1")
+sync_to_physics = false
+metadata/_edit_group_ = true
+
+[node name="PaddleSprite" type="Sprite2D" parent="."]
+position = Vector2(0, -2.38419e-07)
+scale = Vector2(1, 0.791667)
+texture = ExtResource("1_0sbc1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_0sbc1")

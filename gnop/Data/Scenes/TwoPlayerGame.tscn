@@ -1,0 +1,141 @@
+[gd_scene load_steps=14 format=3 uid="uid://d2aqfqov172ys"]
+
+[ext_resource type="Script" uid="uid://c6w65vd7gum1l" path="res://Data/Scripts/TwoPlayer.gd" id="1_0j0m6"]
+[ext_resource type="PackedScene" uid="uid://beajbnfskbxqy" path="res://Data/Scenes/PaddlePath.tscn" id="2_sg7xt"]
+[ext_resource type="Script" uid="uid://b1qcgm7q3dbw4" path="res://Data/Scripts/PlayerOne.gd" id="3_apno3"]
+[ext_resource type="Script" uid="uid://ctopk7q48vgh1" path="res://Data/Scripts/PlayerTwo.gd" id="4_03r7g"]
+[ext_resource type="PackedScene" uid="uid://gmtuv2a8amy6" path="res://Data/Scenes/ball.tscn" id="5_qxdla"]
+[ext_resource type="FontFile" uid="uid://b2mfns5sqlk4p" path="res://Data/Assets/lucon.ttf" id="6_amdqt"]
+[ext_resource type="AudioStream" uid="uid://bhcidvoti12xg" path="res://Data/Assets/NewScore.mp3" id="6_wbd88"]
+[ext_resource type="AudioStream" uid="uid://cyooooe3wxkky" path="res://Data/Assets/NewWinSound.mp3" id="8_amdqt"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7jktm"]
+font_size = 23
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_1bvp3"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lquwl"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_lquwl"]
+a = Vector2(0, -240)
+b = Vector2(0, 240)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_7mycd"]
+a = Vector2(0, -240)
+b = Vector2(0, 240)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_0j0m6")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 854.0
+offset_bottom = 480.0
+color = Color(0.0383972, 0.0383972, 0.0383972, 1)
+
+[node name="BallSpawn" type="Marker2D" parent="."]
+position = Vector2(407.857, 232.423)
+
+[node name="PlayerOne" parent="." instance=ExtResource("2_sg7xt")]
+position = Vector2(16, 240)
+script = ExtResource("3_apno3")
+metadata/_edit_lock_ = true
+
+[node name="PlayerTwo" parent="." instance=ExtResource("2_sg7xt")]
+position = Vector2(838, 240)
+script = ExtResource("4_03r7g")
+
+[node name="Ball" parent="." instance=ExtResource("5_qxdla")]
+position = Vector2(408, 232)
+
+[node name="RightScoreLabel" type="Label" parent="."]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 561.0
+offset_top = 23.0
+offset_right = 599.0
+offset_bottom = 46.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("6_amdqt")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LeftScoreLabel" type="Label" parent="."]
+offset_left = 254.0
+offset_top = 23.0
+offset_right = 292.0
+offset_bottom = 46.0
+theme_override_fonts/font = ExtResource("6_amdqt")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreMessage" type="Label" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 254.0
+offset_top = 46.0
+offset_right = 599.0
+offset_bottom = 209.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("6_amdqt")
+text = "A Side Scored!"
+label_settings = SubResource("LabelSettings_7jktm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Top" type="StaticBody2D" parent="."]
+position = Vector2(427, 0)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Top"]
+shape = SubResource("WorldBoundaryShape2D_1bvp3")
+
+[node name="Bottom" type="StaticBody2D" parent="."]
+position = Vector2(427, 480)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottom"]
+shape = SubResource("WorldBoundaryShape2D_lquwl")
+
+[node name="Left" type="Area2D" parent="."]
+position = Vector2(8, 240)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left"]
+shape = SubResource("SegmentShape2D_lquwl")
+
+[node name="Right" type="Area2D" parent="."]
+position = Vector2(846, 240)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right"]
+shape = SubResource("SegmentShape2D_7mycd")
+
+[node name="BallRespawnTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="ScoreTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="GameOverTimer" type="Timer" parent="."]
+wait_time = 4.0
+one_shot = true
+
+[node name="Score" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_wbd88")
+
+[node name="Win" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_amdqt")
+
+[connection signal="body_entered" from="Left" to="." method="_on_left_hit"]
+[connection signal="body_entered" from="Right" to="." method="_on_right_hit"]

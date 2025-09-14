@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://gmtuv2a8amy6"]
+
+[ext_resource type="Script" uid="uid://b6lqwwqo8ikew" path="res://Data/Scripts/ball.gd" id="1_41u45"]
+[ext_resource type="Texture2D" uid="uid://b1674n0kxrhmx" path="res://Data/Assets/ball.png" id="1_x8fbi"]
+[ext_resource type="AudioStream" uid="uid://bwadmw20un8vb" path="res://Data/Assets/Bounce.mp3" id="3_5aqo0"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_41u45"]
+friction = 0.0
+bounce = 1.02
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_41u45"]
+radius = 8.0
+
+[node name="Ball" type="RigidBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_41u45")
+gravity_scale = 0.0
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 2
+script = ExtResource("1_41u45")
+metadata/_edit_group_ = true
+
+[node name="BallCollision" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_41u45")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(8.70228e-06, 3.8147e-06)
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("1_x8fbi")
+
+[node name="Bounce" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_5aqo0")
+volume_db = 10.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

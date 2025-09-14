@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://beajbnfskbxqy"]
+
+[ext_resource type="PackedScene" uid="uid://bvfn0s2wt0hu5" path="res://Data/Scenes/paddle.tscn" id="2_qyuvv"]
+
+[sub_resource type="Curve2D" id="Curve2D_7dm0k"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, -202, 0, 0, 0, 0, 0, 202)
+}
+point_count = 2
+
+[node name="PaddlePath" type="Path2D"]
+curve = SubResource("Curve2D_7dm0k")
+metadata/_edit_group_ = true
+
+[node name="PaddleLocation" type="PathFollow2D" parent="."]
+rotation = 1.5708
+progress = 202.0
+rotates = false
+loop = false
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="Paddle" parent="PaddleLocation" instance=ExtResource("2_qyuvv")]
+rotation = -1.5708
+metadata/_edit_lock_ = true
